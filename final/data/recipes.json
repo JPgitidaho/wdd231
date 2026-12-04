@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "name": "Herb Roasted Chicken",
+    "category": "Chicken",
+    "time": 55,
+    "difficulty": "Beginner",
+    "description": "Roasted chicken seasoned with fresh herbs and garlic."
+  },
+  {
+    "id": 2,
+    "name": "Creamy Mushroom Chicken",
+    "category": "Chicken",
+    "time": 35,
+    "difficulty": "Beginner",
+    "description": "Tender chicken with a creamy mushroom sauce."
+  },
+  {
+    "id": 3,
+    "name": "Lemon Garlic Chicken",
+    "category": "Chicken",
+    "time": 30,
+    "difficulty": "Beginner",
+    "description": "Pan-seared chicken with lemon and garlic."
+  },
+  {
+    "id": 4,
+    "name": "Chicken with Roasted Vegetables",
+    "category": "Chicken",
+    "time": 50,
+    "difficulty": "Beginner",
+    "description": "Baked chicken served with seasonal vegetables."
+  },
+  {
+    "id": 5,
+    "name": "Honey Mustard Chicken",
+    "category": "Chicken",
+    "time": 35,
+    "difficulty": "Beginner",
+    "description": "Chicken glazed with honey and mustard."
+  },
+  {
+    "id": 6,
+    "name": "Beef Medallions",
+    "category": "Beef",
+    "time": 30,
+    "difficulty": "Intermediate",
+    "description": "Seared beef medallions with a savory pan sauce."
+  },
+  {
+    "id": 7,
+    "name": "Slow Cooked Beef Stew",
+    "category": "Beef",
+    "time": 120,
+    "difficulty": "Beginner",
+    "description": "Tender beef simmered with vegetables and herbs."
+  },
+  {
+    "id": 8,
+    "name": "Pepper Steak",
+    "category": "Beef",
+    "time": 35,
+    "difficulty": "Intermediate",
+    "description": "Seared steak finished with a pepper sauce."
+  },
+  {
+    "id": 9,
+    "name": "Roasted Pork Tenderloin",
+    "category": "Pork",
+    "time": 50,
+    "difficulty": "Intermediate",
+    "description": "Pork tenderloin roasted with herbs and garlic."
+  },
+  {
+    "id": 10,
+    "name": "Herb Crusted Pork Chops",
+    "category": "Pork",
+    "time": 35,
+    "difficulty": "Beginner",
+    "description": "Juicy pork chops coated with aromatic herbs."
+  },
+  {
+    "id": 11,
+    "name": "Creamy Mushroom Pasta",
+    "category": "Vegetarian",
+    "time": 25,
+    "difficulty": "Beginner",
+    "description": "Pasta tossed in a creamy mushroom sauce."
+  },
+  {
+    "id": 12,
+    "name": "Pumpkin Risotto",
+    "category": "Vegetarian",
+    "time": 40,
+    "difficulty": "Intermediate",
+    "description": "Creamy risotto prepared with roasted pumpkin."
+  },
+  {
+    "id": 13,
+    "name": "Stuffed Bell Peppers",
+    "category": "Vegetarian",
+    "time": 55,
+    "difficulty": "Beginner",
+    "description": "Bell peppers filled with rice and vegetables."
+  },
+  {
+    "id": 14,
+    "name": "Chocolate Lava Cake",
+    "category": "Dessert",
+    "time": 25,
+    "difficulty": "Intermediate",
+    "description": "Warm chocolate cakes with a molten center."
+  },
+  {
+    "id": 15,
+    "name": "Apple Crumble",
+    "category": "Dessert",
+    "time": 45,
+    "difficulty": "Beginner",
+    "description": "Baked apples topped with a crisp buttery crumble."
+  }
+]
