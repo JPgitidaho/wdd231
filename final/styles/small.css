@@ -92,9 +92,19 @@ img {
     background: var(--accent);
 }
 
+
 .hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 460px;
     padding: 4rem 1.25rem;
-    background: var(--primary);
+    background:
+        linear-gradient(
+            rgba(36, 66, 55, 0.78),
+            rgba(36, 66, 55, 0.78)
+        ),
+        url("../images/hero-gourmet.webp") 65% center / cover no-repeat;
     color: var(--surface);
     text-align: center;
 }

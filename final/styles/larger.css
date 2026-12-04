@@ -27,9 +27,28 @@
         padding: 0;
     }
 
-    .hero {
-        padding: 6rem 2rem;
-    }
+
+
+.hero {
+    min-height: 580px;
+    padding: 6rem max(2rem, calc((100% - 1100px) / 2));
+    justify-content: flex-start;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(36, 66, 55, 0.94),
+            rgba(36, 66, 55, 0.68) 43%,
+            rgba(36, 66, 55, 0.20)
+        ),
+        url("../images/hero-gourmet.webp");
+    background-position: center;
+    text-align: left;
+}
+
+.hero-content {
+    margin: 0;
+}
+
 
     .hero h1 {
         font-size: 3rem;
