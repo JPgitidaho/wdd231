@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learn gourmet cooking at home with simple recipes, essential techniques, and practical cooking tips.">
+    <meta name="author" content="Juana Perez">
+    <meta property="og:title" content="Gourmet Cooking Academy">
+    <meta property="og:description"
+        content="Explore gourmet recipes and learn practical cooking techniques at home.">
+    <meta property="og:type" content="website">
+    <title>Home | Gourmet Cooking Academy</title>
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
+    <script type="module" src="scripts/main.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <a class="site-logo" href="index.html">Gourmet Cooking Academy</a>
+            <button id="menu-button" type="button"
+                aria-label="Toggle navigation"
+                aria-controls="site-navigation"
+                aria-expanded="false">☰</button>
+        </div>
+
+        <nav id="site-navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="recipes.html">Recipes</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Discover the Art of Gourmet Cooking</h1>
+                <p>
+                    Learn to prepare delicious recipes, develop essential
+                    cooking skills, and enjoy creating meals at home.
+                </p>
+                <a href="recipes.html" class="primary-button">
+                    Explore Recipes
+                </a>
+            </div>
+        </section>
+
+        <section class="benefits" aria-labelledby="benefits-title">
+            <h2 id="benefits-title">Learn to Cook with Confidence</h2>
+            <div class="benefits-grid">
+                <article>
+                    <h3>Simple Instructions</h3>
+                    <p>Follow clear steps to prepare delicious meals.</p>
+                </article>
+                <article>
+                    <h3>Essential Techniques</h3>
+                    <p>Develop practical skills for everyday cooking.</p>
+                </article>
+                <article>
+                    <h3>Creative Recipes</h3>
+                    <p>Discover new flavors and improve your cooking.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="featured" aria-labelledby="featured-title">
+            <h2 id="featured-title">Featured Recipes</h2>
+            <p>Explore delicious recipes selected for home cooks.</p>
+            <div id="featured-recipes" class="recipe-grid"></div>
+            <a href="recipes.html" class="secondary-button">
+                View All Recipes
+            </a>
+        </section>
+
+        <section class="cooking-tips" aria-labelledby="tips-title">
+            <h2 id="tips-title">Essential Cooking Tips</h2>
+            <ul>
+                <li>Read the complete recipe before you begin.</li>
+                <li>Prepare and measure ingredients before cooking.</li>
+                <li>Taste your food and adjust the seasoning gradually.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="currentyear">2026</span> Gourmet Cooking Academy</p>
+        <p>Juana Perez | WDD 231</p>
+        <p id="lastModified"></p>
+    </footer>
+</body>
+
+</html>
