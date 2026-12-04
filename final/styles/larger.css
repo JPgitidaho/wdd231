@@ -29,25 +29,29 @@
 
 
 
-.hero {
-    min-height: 580px;
-    padding: 6rem max(2rem, calc((100% - 1100px) / 2));
-    justify-content: flex-start;
-    background-image:
-        linear-gradient(
+    .hero {
+        min-height: 580px;
+        padding: 6rem max(2rem, calc((100% - 1100px) / 2));
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .hero-image {
+        object-position: center;
+    }
+
+    .hero::before {
+        background: linear-gradient(
             90deg,
             rgba(36, 66, 55, 0.94),
-            rgba(36, 66, 55, 0.68) 43%,
-            rgba(36, 66, 55, 0.20)
-        ),
-        url("../images/hero-gourmet.webp");
-    background-position: center;
-    text-align: left;
-}
+            rgba(36, 66, 55, 0.65) 45%,
+            rgba(36, 66, 55, 0.15)
+        );
+    }
 
-.hero-content {
-    margin: 0;
-}
+    .hero-content {
+        margin: 0;
+    }
 
 
     .hero h1 {
