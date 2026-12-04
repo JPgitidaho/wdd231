@@ -90,3 +90,125 @@ img {
     background: var(--accent);
 }
 
+.hero {
+    padding: 4rem 1.25rem;
+    background: var(--primary);
+    color: var(--surface);
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    margin: 0 0 1rem;
+    font-size: 2.25rem;
+}
+
+.hero p {
+    margin-bottom: 1.75rem;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+.primary-button {
+    background: var(--accent);
+    color: var(--surface);
+}
+
+.secondary-button {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+}
+
+.primary-button:hover {
+    background: var(--surface);
+    color: var(--primary);
+}
+
+.secondary-button:hover {
+    background: var(--accent);
+    color: var(--surface);
+}
+
+.benefits,
+.featured,
+.cooking-tips {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+}
+
+.benefits h2,
+.featured h2,
+.cooking-tips h2 {
+    text-align: center;
+}
+
+.benefits-grid,
+.recipe-grid {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.benefits-grid article,
+.recipe-grid article {
+    padding: 1.5rem;
+    border-radius: 6px;
+    background: var(--surface);
+    border-top: 4px solid var(--accent);
+}
+
+.benefits-grid h3 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+.featured {
+    text-align: center;
+}
+
+.recipe-grid {
+    text-align: left;
+}
+
+.cooking-tips {
+    background: var(--surface);
+}
+
+.cooking-tips ul {
+    max-width: 650px;
+    margin: 1.5rem auto 0;
+    padding-left: 1.5rem;
+}
+
+.cooking-tips li {
+    margin-bottom: 0.75rem;
+}
+
+.site-footer {
+    padding: 2rem 1rem;
+    background: var(--primary);
+    color: var(--surface);
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0.4rem 0;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
