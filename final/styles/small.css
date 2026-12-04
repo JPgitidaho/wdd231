@@ -212,3 +212,11 @@ img {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
+
+.site-logo img {
+    display: block;
+    width: 180px;
+    height: auto;
+    padding: 0.3rem;
+    border-radius: 6px;
+}

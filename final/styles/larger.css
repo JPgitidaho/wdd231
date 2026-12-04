@@ -1,8 +1,16 @@
 
 @media (min-width: 768px) {
+    .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2rem;
+    }
+
     .header-content {
-        max-width: 1100px;
-        margin: 0 auto;
+        max-width: none;
+        margin: 0;
+        padding: 1rem 0;
     }
 
     #menu-button {
@@ -15,9 +23,9 @@
 
     #site-navigation ul {
         display: flex;
-        justify-content: center;
+        justify-content: flex-end;
         gap: 1rem;
-        padding: 0 1rem 1rem;
+        padding: 0;
     }
 
     .hero {
