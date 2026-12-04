@@ -361,3 +361,23 @@
         padding-right: calc((100vw - 1200px) / 2 + 1rem);
     }
 }
+@media (min-width: 641px) and (hover: hover) {
+    .place-image {
+        overflow: hidden;
+        border-radius: 0.2rem;
+    }
+
+    .place-image img {
+        transition: transform 0.3s ease;
+    }
+
+    .place-image:hover img {
+        transform: scale(1.06);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .place-image img {
+        transition: none;
+    }
+}
