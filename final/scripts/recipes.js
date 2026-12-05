@@ -1,6 +1,7 @@
 
 const API = "https://www.themealdb.com/api/json/v1/1/";
 const CATEGORIES = ["Chicken", "Beef", "Pork", "Pasta", "Vegetarian", "Dessert"];
+const FAVORITES_KEY = "gourmet-favorites";
 
 async function getMeals(endpoint) {
     const response = await fetch(`${API}${endpoint}`);
@@ -13,15 +14,62 @@ async function getMeals(endpoint) {
     return Array.isArray(data.meals) ? data.meals : [];
 }
 
+function getFavorites() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+        return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+        console.error(error);
+        return [];
+    }
+}
+
+function updateFavoriteButton(button, isFavorite, name) {
+    button.textContent = isFavorite ? "♥ Saved" : "♡ Save";
+    button.setAttribute("aria-pressed", String(isFavorite));
+    button.setAttribute(
+        "aria-label",
+        isFavorite
+            ? `Remove ${name} from favorites`
+            : `Save ${name} to favorites`
+    );
+}
+
+function toggleFavorite(id, name) {
+    const favorites = getFavorites();
+    const isFavorite = favorites.includes(id);
+
+    const updated = isFavorite
+        ? favorites.filter((favorite) => favorite !== id)
+        : [...favorites, id];
+
+    try {
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated));
+
+        document.querySelectorAll(".favorite-button").forEach((button) => {
+            if (button.dataset.recipeId === id) {
+                updateFavoriteButton(button, !isFavorite, name);
+            }
+        });
+    } catch (error) {
+        console.error("Could not save favorites:", error);
+    }
+}
+
 function createCard(recipe) {
     const card = document.createElement("article");
     const link = document.createElement("a");
     const image = document.createElement("img");
     const title = document.createElement("h3");
     const category = document.createElement("p");
-    const reference = document.createElement("p");
+    const actions = document.createElement("div");
+    const viewLink = document.createElement("a");
+    const favoriteButton = document.createElement("button");
 
-    link.href = `recipes.html?id=${recipe.idMeal}`;
+    const id = String(recipe.idMeal);
+    const recipeUrl = `recipes.html?id=${id}`;
+
+    link.href = recipeUrl;
     link.setAttribute("aria-label", `View ${recipe.strMeal} recipe`);
 
     image.src = recipe.strMealThumb;
@@ -33,10 +81,30 @@ function createCard(recipe) {
 
     title.textContent = recipe.strMeal;
     category.textContent = `Category: ${recipe.strCategory}`;
-    reference.textContent = `Recipe ID: ${recipe.idMeal}`;
+
+    actions.className = "recipe-actions";
+
+    viewLink.href = recipeUrl;
+    viewLink.className = "recipe-view-link";
+    viewLink.textContent = "View Recipe";
+
+    favoriteButton.type = "button";
+    favoriteButton.className = "favorite-button";
+    favoriteButton.dataset.recipeId = id;
+
+    updateFavoriteButton(
+        favoriteButton,
+        getFavorites().includes(id),
+        recipe.strMeal
+    );
+
+    favoriteButton.addEventListener("click", () => {
+        toggleFavorite(id, recipe.strMeal);
+    });
 
     link.append(image, title);
-    card.append(link, category, reference);
+    actions.append(viewLink, favoriteButton);
+    card.append(link, category, actions);
 
     return card;
 }
@@ -113,6 +181,7 @@ export async function loadRecipesPage() {
 
             category.textContent =
                 `${recipe.strCategory} · ${recipe.strArea || "Not specified"}`;
+
             introduction.textContent =
                 `Learn how to prepare ${recipe.strMeal} step by step.`;
 
