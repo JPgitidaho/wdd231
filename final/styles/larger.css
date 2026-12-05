@@ -1,5 +1,6 @@
-
 @media (min-width: 768px) {
+    /* ===== HEADER AND NAVIGATION ===== */
+
     .site-header {
         display: flex;
         align-items: center;
@@ -28,6 +29,8 @@
         padding: 0;
     }
 
+    /* ===== HOME PAGE: HERO ===== */
+
     .hero {
         min-height: 580px;
         padding: 6rem max(2rem, calc((100% - 1100px) / 2));
@@ -39,15 +42,6 @@
         object-position: center;
     }
 
-    .hero::before {
-        background: linear-gradient(
-            90deg,
-            rgba(36, 66, 55, 0.94),
-            rgba(36, 66, 55, 0.65) 45%,
-            rgba(36, 66, 55, 0.15)
-        );
-    }
-
     .hero-content {
         margin: 0;
     }
@@ -56,9 +50,13 @@
         font-size: 3rem;
     }
 
+    /* ===== RECIPES PAGE ===== */
+
     .recipe-controls {
         grid-template-columns: 2fr 1fr;
     }
+
+    /* ===== RECIPE MODAL ===== */
 
     .recipe-banner {
         grid-template-columns: 1fr 1fr;
@@ -66,7 +64,7 @@
 
     .recipe-banner img {
         height: 320px;
-        object-fit: cover;
+        object-fit: contain;
     }
 
     .recipe-detail-columns {
@@ -74,31 +72,48 @@
         padding: 2rem;
     }
 
+    /* ===== CONTACT PAGE ===== */
+
+    .contact-page {
+        grid-template-columns: 1fr 1.3fr;
+        align-items: start;
+        padding: 4rem 1.25rem;
+    }
+
+    .contact-intro {
+        padding-top: 2rem;
+        text-align: left;
+    }
+
+    .contact-intro p {
+        margin: 0;
+    }
+
+    /* ===== HOME PAGE: COOKING TIPS ===== */
+
+    .tips-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* ===== FOOTER ===== */
+
+    .footer-content {
+        grid-template-columns: 1.4fr 0.7fr 1fr;
+    }
+
+    /* ===== SHARED CARD GRIDS ===== */
+
     .benefits-grid,
     .recipe-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+/* ===== LARGE SCREENS ===== */
+
 @media (min-width: 1024px) {
     .benefits-grid,
     .recipe-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-}
-/*******************CONTACT PAGE*******************/
-
-.contact-page {
-    grid-template-columns: 1fr 1.3fr;
-    align-items: start;
-    padding: 4rem 1.25rem;
-}
-
-.contact-intro {
-    padding-top: 2rem;
-    text-align: left;
-}
-
-.contact-intro p {
-    margin: 0;
 }
