@@ -6,26 +6,42 @@ export async function loadFeaturedRecipes() {
 
     try {
         const response = await fetch(
-            new URL("../data/recipes.json", import.meta.url)
+            "https://www.themealdb.com/api/json/v1/1/search.php?s=chicken"
         );
 
         if (!response.ok) {
-            throw new Error("Failed to load recipes");
+            throw new Error(`HTTP error: ${response.status}`);
         }
 
-        const recipes = await response.json();
-        const featured = recipes.slice(0, 3);
+        const data = await response.json();
 
-        container.innerHTML = featured.map(recipe => `
-            <article>
-                <h3>${recipe.name}</h3>
-                <p><strong>Category:</strong> ${recipe.category}</p>
-                <p><strong>Time:</strong> ${recipe.time} minutes</p>
-                <p><strong>Difficulty:</strong> ${recipe.difficulty}</p>
-                <p>${recipe.description}</p>
-            </article>
-        `).join("");
+        if (!Array.isArray(data.meals) || data.meals.length === 0) {
+            throw new Error("No recipes found");
+        }
 
+        container.replaceChildren();
+
+        data.meals.slice(0, 3).forEach((recipe) => {
+            const card = document.createElement("article");
+            const image = document.createElement("img");
+            const title = document.createElement("h3");
+            const category = document.createElement("p");
+            const origin = document.createElement("p");
+
+            image.src = `${recipe.strMealThumb}/medium`;
+            image.alt = recipe.strMeal;
+            image.width = 300;
+            image.height = 300;
+            image.loading = "lazy";
+            image.decoding = "async";
+
+            title.textContent = recipe.strMeal;
+            category.textContent = `Category: ${recipe.strCategory}`;
+            origin.textContent = `Cuisine: ${recipe.strArea || "Not specified"}`;
+
+            card.append(image, title, category, origin);
+            container.append(card);
+        });
     } catch (error) {
         console.error("Error loading recipes:", error);
         container.textContent = "Recipes are currently unavailable.";
