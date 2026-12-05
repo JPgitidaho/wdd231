@@ -26,9 +26,9 @@ export async function loadFeaturedRecipes() {
             const image = document.createElement("img");
             const title = document.createElement("h3");
             const category = document.createElement("p");
-            const origin = document.createElement("p");
+            const cuisine = document.createElement("p");
 
-            image.src = `${recipe.strMealThumb}/medium`;
+            image.src = recipe.strMealThumb;
             image.alt = recipe.strMeal;
             image.width = 300;
             image.height = 300;
@@ -37,11 +37,12 @@ export async function loadFeaturedRecipes() {
 
             title.textContent = recipe.strMeal;
             category.textContent = `Category: ${recipe.strCategory}`;
-            origin.textContent = `Cuisine: ${recipe.strArea || "Not specified"}`;
+            cuisine.textContent = `Cuisine: ${recipe.strArea || "Not specified"}`;
 
-            card.append(image, title, category, origin);
+            card.append(image, title, category, cuisine);
             container.append(card);
         });
+
     } catch (error) {
         console.error("Error loading recipes:", error);
         container.textContent = "Recipes are currently unavailable.";
