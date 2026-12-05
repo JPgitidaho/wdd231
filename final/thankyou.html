@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Review your contact form submission at Gourmet Cooking Academy.">
+    <meta name="author" content="Juana Perez">
+    <title>Message Confirmation | Gourmet Cooking Academy</title>
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
+    <script type="module" src="scripts/main.js"></script>
+    <script type="module" src="scripts/thankyou.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <a href="index.html" class="site-logo">
+                <img src="images/logo.png"
+                    alt="Gourmet Cooking Academy logo"
+                    width="220" height="73">
+            </a>
+
+            <button id="menu-button" type="button"
+                aria-label="Toggle navigation"
+                aria-controls="site-navigation"
+                aria-expanded="false">☰</button>
+        </div>
+
+        <nav id="site-navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="recipes.html">Recipes</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="thankyou-page"
+            aria-labelledby="thankyou-title">
+
+            <div class="thankyou-card">
+                <h1 id="thankyou-title">Thank You!</h1>
+
+                <p>
+                    Your form has been completed.
+                    Here is a summary of your message.
+                </p>
+
+                <h2>Message Summary</h2>
+
+                <p id="confirmation-status" role="status">
+                    Loading your information...
+                </p>
+
+                <dl id="submission-details"></dl>
+
+                <p class="form-notice">
+                    This is a demonstration form.
+                    No email has been sent.
+                </p>
+
+                <a href="index.html" class="secondary-button">
+                    Back to Home
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="currentyear">2026</span>
+            Gourmet Cooking Academy</p>
+        <p>Juana Perez | WDD 231</p>
+        <p id="lastModified"></p>
+    </footer>
+</body>
+
+</html>
