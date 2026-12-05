@@ -431,3 +431,51 @@ img {
     margin: 0 0 1rem;
     white-space: pre-line;
 }
+
+.recipe-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.recipe-grid .recipe-view-link,
+.favorite-button {
+    display: inline-flex;
+    flex: 1 1 120px;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    font: inherit;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+}
+
+.recipe-grid .recipe-view-link {
+    background: var(--accent);
+    color: var(--surface);
+}
+
+.recipe-grid .recipe-view-link:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.favorite-button {
+    background: var(--surface);
+    color: var(--accent);
+}
+
+.favorite-button:hover {
+    background: var(--background);
+}
+
+.favorite-button[aria-pressed="true"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--surface);
+}
