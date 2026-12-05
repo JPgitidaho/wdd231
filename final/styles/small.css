@@ -189,21 +189,31 @@ img {
     gap: 1rem;
     margin: 1.5rem 0;
 }
+
 .recipe-grid img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
     transition: transform 0.3s ease;
-    object-fit: cover;
 }
+.recipe-grid img:hover {
+    transform: scale(1.03);
+}
+
 .benefits-grid article,
 .recipe-grid article {
     padding: 1.5rem;
     border-radius: 6px;
     background: var(--surface);
     border-top: 4px solid var(--accent);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+.recipe-grid article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px #0002;
+}
+
 
 .benefits-grid h3 {
     margin-top: 0;
