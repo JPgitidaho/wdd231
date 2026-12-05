@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Contact Gourmet Cooking Academy with your cooking questions, recipe suggestions, or feedback.">
+    <meta name="author" content="Juana Perez">
+    <meta property="og:title" content="Contact | Gourmet Cooking Academy">
+    <meta property="og:description"
+        content="Send us your cooking questions, suggestions, and feedback.">
+    <meta property="og:type" content="website">
+    <title>Contact | Gourmet Cooking Academy</title>
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
+    <script type="module" src="scripts/main.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <a href="index.html" class="site-logo">
+                <img src="images/logo.png"
+                    alt="Gourmet Cooking Academy logo"
+                    width="220" height="73">
+            </a>
+
+            <button id="menu-button" type="button"
+                aria-label="Toggle navigation"
+                aria-controls="site-navigation"
+                aria-expanded="false">☰</button>
+        </div>
+
+        <nav id="site-navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="recipes.html">Recipes</a></li>
+                <li><a href="contact.html" aria-current="page">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact-page" aria-labelledby="contact-title">
+            <div class="contact-intro">
+                <h1 id="contact-title">Get in Touch</h1>
+                <p>
+                    Have a cooking question, a recipe suggestion,
+                    or feedback? We would love to hear from you.
+                </p>
+            </div>
+
+            <form class="contact-form"
+                action="thankyou.html"
+                method="get">
+
+                <h2>Send Us a Message</h2>
+
+                <label for="full-name">Full Name</label>
+                <input type="text"
+                    id="full-name"
+                    name="name"
+                    autocomplete="name"
+                    required>
+
+                <label for="email">Email Address</label>
+                <input type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="email"
+                    required>
+
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject" required>
+                    <option value="" disabled selected>
+                        Select a subject
+                    </option>
+                    <option value="Cooking Question">
+                        Cooking Question
+                    </option>
+                    <option value="Recipe Suggestion">
+                        Recipe Suggestion
+                    </option>
+                    <option value="Feedback">
+                        Feedback
+                    </option>
+                </select>
+
+                <label for="message">Your Message</label>
+                <textarea id="message"
+                    name="message"
+                    rows="6"
+                    minlength="10"
+                    placeholder="Write your message here..."
+                    required></textarea>
+
+                <button type="submit" class="contact-submit">
+                    Send Message
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="currentyear">2026</span>
+            Gourmet Cooking Academy</p>
+        <p>Juana Perez | WDD 231</p>
+        <p id="lastModified"></p>
+    </footer>
+</body>
+
+</html>
