@@ -23,10 +23,14 @@ export async function loadFeaturedRecipes() {
 
         data.meals.slice(0, 3).forEach((recipe) => {
             const card = document.createElement("article");
+            const link = document.createElement("a");
             const image = document.createElement("img");
             const title = document.createElement("h3");
             const category = document.createElement("p");
             const cuisine = document.createElement("p");
+
+            link.href = `recipes.html?id=${recipe.idMeal}`;
+            link.setAttribute("aria-label", `View ${recipe.strMeal} recipe`);
 
             image.src = recipe.strMealThumb;
             image.alt = recipe.strMeal;
@@ -39,7 +43,8 @@ export async function loadFeaturedRecipes() {
             category.textContent = `Category: ${recipe.strCategory}`;
             cuisine.textContent = `Cuisine: ${recipe.strArea || "Not specified"}`;
 
-            card.append(image, title, category, cuisine);
+            link.append(image);
+            card.append(link, title, category, cuisine);
             container.append(card);
         });
 
