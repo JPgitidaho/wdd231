@@ -1,10 +1,10 @@
 @media (min-width: 768px) {
-    .site-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 2rem;
-    }
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 max(1.25rem, calc((100% - 1160px) / 2));
+}
 
     .header-content {
         max-width: none;
