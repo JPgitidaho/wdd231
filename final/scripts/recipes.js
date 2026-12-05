@@ -10,7 +10,7 @@ async function getMeals(endpoint) {
     }
 
     const data = await response.json();
-    return data.meals || [];
+    return Array.isArray(data.meals) ? data.meals : [];
 }
 
 function createCard(recipe) {
@@ -35,8 +35,8 @@ function createCard(recipe) {
     category.textContent = `Category: ${recipe.strCategory}`;
     reference.textContent = `Recipe ID: ${recipe.idMeal}`;
 
-    link.append(image);
-    card.append(link, title, category, reference);
+    link.append(image, title);
+    card.append(link, category, reference);
 
     return card;
 }
@@ -53,9 +53,7 @@ export async function loadFeaturedRecipes() {
             throw new Error("No recipes found");
         }
 
-        container.replaceChildren(
-            ...meals.slice(0, 3).map(createCard)
-        );
+        container.replaceChildren(...meals.slice(0, 3).map(createCard));
     } catch (error) {
         console.error(error);
         container.textContent = "Recipes are currently unavailable.";
@@ -72,10 +70,14 @@ export async function loadRecipesPage() {
     const status = document.querySelector("#recipes-status");
     const dialog = document.querySelector("#recipe-dialog");
     const details = document.querySelector("#recipe-details");
-    const dialogTitle = document.querySelector("#recipe-dialog-title");
+    const closeButton = document.querySelector("#close-dialog");
 
-    document.querySelector("#close-dialog").addEventListener("click", () => {
-        dialog.close();
+    closeButton.addEventListener("click", () => dialog.close());
+
+    dialog.addEventListener("close", () => {
+        if (new URLSearchParams(window.location.search).has("id")) {
+            window.history.replaceState(null, "", window.location.pathname);
+        }
     });
 
     async function showRecipe(id) {
@@ -89,26 +91,41 @@ export async function loadRecipesPage() {
             }
 
             const recipe = meals[0];
-            const image = document.createElement("img");
+            const banner = document.createElement("div");
+            const bannerText = document.createElement("div");
             const category = document.createElement("p");
+            const introduction = document.createElement("p");
+            const image = document.createElement("img");
+            const columns = document.createElement("div");
+            const ingredientsSection = document.createElement("section");
             const ingredientsTitle = document.createElement("h3");
             const ingredients = document.createElement("ul");
-            const instructionsTitle = document.createElement("h3");
-            const instructions = document.createElement("p");
+            const preparationSection = document.createElement("section");
+            const title = document.createElement("h2");
+            const preparationTitle = document.createElement("h3");
 
-            dialogTitle.textContent = recipe.strMeal;
+            banner.className = "recipe-banner";
+            bannerText.className = "recipe-banner-text";
+            columns.className = "recipe-detail-columns";
+            ingredientsSection.className = "recipe-ingredients";
+            ingredients.className = "recipe-ingredient-list";
+            preparationSection.className = "recipe-preparation";
+
+            category.textContent =
+                `${recipe.strCategory} · ${recipe.strArea || "Not specified"}`;
+            introduction.textContent =
+                `Learn how to prepare ${recipe.strMeal} step by step.`;
+
             image.src = recipe.strMealThumb;
             image.alt = recipe.strMeal;
             image.width = 400;
             image.height = 400;
+            image.decoding = "async";
 
-            category.textContent =
-                `${recipe.strCategory} · ${recipe.strArea || "Not specified"}`;
-
+            title.id = "recipe-dialog-title";
+            title.textContent = recipe.strMeal;
             ingredientsTitle.textContent = "Ingredients";
-            instructionsTitle.textContent = "Instructions";
-            instructions.textContent =
-                recipe.strInstructions || "Instructions unavailable.";
+            preparationTitle.textContent = "Preparation";
 
             for (let i = 1; i <= 20; i++) {
                 const ingredient = recipe[`strIngredient${i}`]?.trim();
@@ -117,21 +134,40 @@ export async function loadRecipesPage() {
 
                 const measure = recipe[`strMeasure${i}`]?.trim() || "";
                 const item = document.createElement("li");
+                const name = document.createElement("span");
+                const quantity = document.createElement("span");
 
-                item.textContent = `${measure} ${ingredient}`.trim();
+                name.textContent = ingredient;
+                quantity.textContent = measure;
+
+                item.append(name, quantity);
                 ingredients.append(item);
             }
 
-            details.replaceChildren(
-                image,
-                category,
-                ingredientsTitle,
-                ingredients,
-                instructionsTitle,
-                instructions
-            );
+            const instructions = (
+                recipe.strInstructions || "Instructions unavailable."
+            )
+                .split(/\r?\n+/)
+                .map((step) => step.trim())
+                .filter(Boolean);
+
+            preparationSection.append(title, preparationTitle);
+
+            instructions.forEach((step) => {
+                const paragraph = document.createElement("p");
+                paragraph.textContent = step;
+                preparationSection.append(paragraph);
+            });
+
+            bannerText.append(category, introduction);
+            banner.append(bannerText, image);
+            ingredientsSection.append(ingredientsTitle, ingredients);
+            columns.append(ingredientsSection, preparationSection);
+
+            details.replaceChildren(banner, columns);
 
             dialog.showModal();
+            dialog.scrollTop = 0;
         } catch (error) {
             console.error(error);
             status.textContent = "Could not load recipe details.";
@@ -146,16 +182,16 @@ export async function loadRecipesPage() {
 
     try {
         const groups = await Promise.all(
-            CATEGORIES.map(async (category) => {
+            CATEGORIES.map(async (categoryName) => {
                 const meals = await getMeals(
-                    `filter.php?c=${encodeURIComponent(category)}`
+                    `filter.php?c=${encodeURIComponent(categoryName)}`
                 );
 
                 return {
-                    category,
+                    category: categoryName,
                     meals: meals.map((recipe) => ({
                         ...recipe,
-                        strCategory: category
+                        strCategory: categoryName
                     }))
                 };
             })
@@ -165,8 +201,8 @@ export async function loadRecipesPage() {
             throw new Error("No recipes available");
         }
 
-        CATEGORIES.forEach((category) => {
-            filter.add(new Option(category, category));
+        CATEGORIES.forEach((categoryName) => {
+            filter.add(new Option(categoryName, categoryName));
         });
 
         function renderRecipes() {

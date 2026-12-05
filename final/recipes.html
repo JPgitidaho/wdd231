@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explore gourmet recipes, discover new dishes, and learn cooking techniques with Gourmet Cooking Academy.">
+    <meta name="author" content="Juana Perez">
+    <meta property="og:title" content="Recipes | Gourmet Cooking Academy">
+    <meta property="og:description"
+        content="Discover delicious recipes and improve your cooking skills.">
+    <meta property="og:type" content="website">
+    <title>Recipes | Gourmet Cooking Academy</title>
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
+    <script type="module" src="scripts/main.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <a href="index.html" class="site-logo">
+                <img src="images/logo.png"
+                    alt="Gourmet Cooking Academy logo"
+                    width="220" height="73">
+            </a>
+
+            <button id="menu-button" type="button"
+                aria-label="Toggle navigation"
+                aria-controls="site-navigation"
+                aria-expanded="false">☰</button>
+        </div>
+
+        <nav id="site-navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="recipes.html" aria-current="page">Recipes</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="featured recipes-page"
+            aria-labelledby="recipes-title">
+
+            <h1 id="recipes-title">Explore Our Recipes</h1>
+            <p>Discover delicious meals and improve your cooking skills.</p>
+
+            <div class="recipe-controls">
+                <div class="recipe-field">
+                    <label for="recipe-search">Search Recipes</label>
+                    <input type="search"
+                        id="recipe-search"
+                        placeholder="Search by name">
+                </div>
+
+                <div class="recipe-field">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="recipes-status" role="status">
+                Loading recipes...
+            </p>
+
+            <div id="recipes-grid" class="recipe-grid"></div>
+        </section>
+
+        <dialog id="recipe-dialog"
+            aria-labelledby="recipe-dialog-title">
+            <button type="button" id="close-dialog">
+                Close ✕
+            </button>
+            <div id="recipe-details"></div>
+        </dialog>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="currentyear">2026</span>
+            Gourmet Cooking Academy</p>
+        <p>Juana Perez | WDD 231</p>
+        <p id="lastModified"></p>
+    </footer>
+</body>
+
+</html>

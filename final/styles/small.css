@@ -1,3 +1,4 @@
+
 :root {
     --primary: #244237;
     --accent: #783e24;
@@ -91,7 +92,6 @@ img {
 #site-navigation a[aria-current="page"] {
     background: var(--accent);
 }
-
 
 .hero {
     position: relative;
@@ -190,12 +190,23 @@ img {
     margin: 1.5rem 0;
 }
 
+.recipe-grid a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.recipe-grid a:hover h3,
+.recipe-grid a:focus-visible h3 {
+    text-decoration: underline;
+}
+
 .recipe-grid img {
     display: block;
     width: 100%;
     height: auto;
     transition: transform 0.3s ease;
 }
+
 .recipe-grid img:hover {
     transform: scale(1.03);
 }
@@ -213,7 +224,6 @@ img {
     transform: translateY(-4px);
     box-shadow: 0 6px 15px #0002;
 }
-
 
 .benefits-grid h3 {
     margin-top: 0;
@@ -264,4 +274,160 @@ img {
     height: auto;
     padding: 0.3rem;
     border-radius: 6px;
+}
+
+.recipes-page {
+    min-height: 70vh;
+    padding: 4rem 1.25rem;
+}
+
+.recipes-page h1 {
+    margin: 0 0 1rem;
+    color: var(--primary);
+    font-size: 2.3rem;
+}
+
+.recipes-page > p {
+    margin-bottom: 1.5rem;
+}
+
+.recipe-controls {
+    display: grid;
+    gap: 1rem;
+    max-width: 750px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background: var(--surface);
+    border-top: 4px solid var(--accent);
+    border-radius: 6px;
+}
+
+.recipe-field {
+    display: grid;
+    gap: 0.5rem;
+    text-align: left;
+}
+
+.recipe-field label {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.recipe-field input,
+.recipe-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.7rem;
+    border: 1px solid var(--primary);
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+#recipes-status {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+#recipe-dialog {
+    width: 95%;
+    max-width: 1000px;
+    max-height: 90vh;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    overflow-y: auto;
+}
+
+#recipe-dialog::backdrop {
+    background: rgba(36, 66, 55, 0.7);
+}
+
+#close-dialog {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    padding: 0.65rem 1rem;
+    border: none;
+    background: var(--accent);
+    color: var(--surface);
+    font: inherit;
+    font-weight: bold;
+    text-align: right;
+    cursor: pointer;
+}
+
+.recipe-banner {
+    display: grid;
+    background: var(--primary);
+    color: var(--surface);
+}
+
+.recipe-banner-text {
+    padding: 2rem;
+    align-self: center;
+    text-align: center;
+}
+
+.recipe-banner-text p {
+    margin: 0.5rem 0;
+}
+
+.recipe-banner img {
+    display: block;
+    width: calc(100% - 2rem);
+    height: 260px;
+    margin: 1rem auto;
+    object-fit: contain;
+    background: var(--surface);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #0002;
+}
+
+.recipe-detail-columns {
+    display: grid;
+    gap: 2rem;
+    padding: 2rem 1.25rem;
+}
+
+.recipe-ingredients {
+    align-self: start;
+    padding: 1.25rem;
+    border: 1px solid var(--primary);
+    border-radius: 5px;
+}
+
+.recipe-ingredients h3,
+.recipe-preparation h2,
+.recipe-preparation h3 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+.recipe-ingredient-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.recipe-ingredient-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--primary);
+}
+
+.recipe-ingredient-list li span:last-child {
+    text-align: right;
+}
+
+.recipe-preparation p {
+    margin: 0 0 1rem;
+    white-space: pre-line;
 }

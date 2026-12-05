@@ -1,7 +1,5 @@
-import { loadFeaturedRecipes } from "./recipes.js";
 
-
-loadFeaturedRecipes();
+import { loadFeaturedRecipes, loadRecipesPage } from "./recipes.js";
 
 const menuButton = document.querySelector("#menu-button");
 const navigation = document.querySelector("#site-navigation");
@@ -25,3 +23,6 @@ const lastModified = new Date(document.lastModified);
 
 document.querySelector("#lastModified").textContent =
     `Last modified: ${lastModified.toLocaleDateString("en-US")}`;
+
+loadFeaturedRecipes();
+loadRecipesPage();
