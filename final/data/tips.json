@@ -1,0 +1,65 @@
+
+{
+    "tips": [
+        {
+            "id": 1,
+            "title": "Mise en Place",
+            "description": "Prepare and organize all your ingredients before you start cooking."
+        },
+        {
+            "id": 2,
+            "title": "Read the Recipe First",
+            "description": "Read every step before cooking to understand the process and avoid mistakes."
+        },
+        {
+            "id": 3,
+            "title": "Control the Heat",
+            "description": "Learn when to use low, medium, or high heat for different cooking techniques."
+        },
+        {
+            "id": 4,
+            "title": "Keep Your Knives Sharp",
+            "description": "A sharp knife makes cutting easier and helps you work with better control."
+        },
+        {
+            "id": 5,
+            "title": "Taste as You Cook",
+            "description": "Taste your food during preparation and adjust the seasoning gradually."
+        },
+        {
+            "id": 6,
+            "title": "Understand Cooking Methods",
+            "description": "Explore roasting, steaming, grilling, and sauteing to improve your cooking skills."
+        },
+        {
+            "id": 7,
+            "title": "Balance Your Flavors",
+            "description": "Learn how salt, acidity, sweetness, and bitterness influence the taste of a dish."
+        },
+        {
+            "id": 8,
+            "title": "Avoid Overcrowding the Pan",
+            "description": "Cook food in smaller batches when necessary to help it brown evenly."
+        },
+        {
+            "id": 9,
+            "title": "Let Meat Rest",
+            "description": "Allow cooked meat to rest briefly before slicing to help retain its juices."
+        },
+        {
+            "id": 10,
+            "title": "Choose Fresh Ingredients",
+            "description": "Select ingredients in good condition and learn how their quality affects flavor."
+        },
+        {
+            "id": 11,
+            "title": "Practice Food Presentation",
+            "description": "Arrange food carefully and consider color, texture, and balance when plating."
+        },
+        {
+            "id": 12,
+            "title": "Keep Your Workspace Clean",
+            "description": "Clean surfaces and utensils during preparation to maintain a safe cooking environment."
+        }
+    ]
+}
