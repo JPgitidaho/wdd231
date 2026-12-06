@@ -235,6 +235,18 @@ img {
     color: var(--primary);
 }
 
+.benefits-grid > article {
+    display: flex;
+    flex-direction: column;
+}
+
+.benefits-grid .secondary-button {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+}
+
+
 .featured {
     text-align: center;
 }
@@ -291,6 +303,19 @@ img {
 
 .tips-list p {
     margin: 0;
+}
+
+.tips-invitation {
+    margin-top: 2.5rem;
+    text-align: center;
+}
+
+.tips-invitation h3 {
+    color: var(--primary);
+}
+
+.tips-invitation p {
+    margin-bottom: 1.5rem;
 }
 
 /* ===== FOOTER ===== */
