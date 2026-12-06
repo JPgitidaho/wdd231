@@ -16,7 +16,7 @@
 
     <title>Home | Gourmet Cooking Academy</title>
 
-<link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gelasio:wght@400;700&display=swap"
@@ -31,14 +31,10 @@
     <header class="site-header">
         <div class="header-content">
             <a href="index.html" class="site-logo">
-                <img src="images/logo.png"
-                    alt="Gourmet Cooking Academy logo"
-                    width="220" height="73">
+                <img src="images/logo.png" alt="Gourmet Cooking Academy logo" width="220" height="73">
             </a>
 
-            <button id="menu-button" type="button"
-                aria-label="Toggle navigation"
-                aria-controls="site-navigation"
+            <button id="menu-button" type="button" aria-label="Toggle navigation" aria-controls="site-navigation"
                 aria-expanded="false">☰</button>
         </div>
 
@@ -61,30 +57,23 @@
                 </p>
             </div>
 
-            <form class="contact-form"
-                action="thankyou.html"
-                method="get">
+            <form class="contact-form" action="thankyou.html" method="get">
 
                 <h2>Send Us a Message</h2>
 
                 <label for="full-name">Full Name</label>
-                <input type="text"
-                    id="full-name"
-                    name="name"
-                    autocomplete="name"
-                    required>
+                <input type="text" id="full-name" name="name" autocomplete="name" required>
 
                 <label for="email">Email Address</label>
-                <input type="email"
-                    id="email"
-                    name="email"
-                    autocomplete="email"
-                    required>
+                <input type="email" id="email" name="email" autocomplete="email" required>
 
                 <label for="subject">Subject</label>
                 <select id="subject" name="subject" required>
                     <option value="" disabled selected>
                         Select a subject
+                    </option>
+                    <option value="Future Courses">
+                        Future Course Information
                     </option>
                     <option value="Cooking Question">
                         Cooking Question
@@ -98,11 +87,7 @@
                 </select>
 
                 <label for="message">Your Message</label>
-                <textarea id="message"
-                    name="message"
-                    rows="6"
-                    minlength="10"
-                    placeholder="Write your message here..."
+                <textarea id="message" name="message" rows="6" minlength="10" placeholder="Write your message here..."
                     required></textarea>
 
                 <button type="submit" class="contact-submit">
