@@ -64,7 +64,7 @@
 
     .recipe-banner img {
         height: 320px;
-        object-fit: contain;
+        object-fit: cover;
     }
 
     .recipe-detail-columns {
